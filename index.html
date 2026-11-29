@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Picsart Lite v1.0</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">p</div><div><b>Picsart Lite</b><small>VERSION 1.0</small></div></div>
+  <div class="top-actions">
+    <button id="undoBtn" title="Undo">↶</button><button id="redoBtn" title="Redo">↷</button>
+    <button id="newBtn">New</button><button id="openBtn">Open Project</button>
+    <button id="saveBtn">Save Project</button>
+    <button class="primary" id="exportPng">Export PNG</button>
+    <button id="exportJpg">Export JPG</button>
+    <input type="file" id="projectInput" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<div class="app-layout">
+  <nav class="rail">
+    <button class="rail-btn active" data-panel="home">⌂<span>Home</span></button>
+    <button class="rail-btn" data-panel="tools">⌘<span>Tools</span></button>
+    <button class="rail-btn" data-panel="effects">✦<span>Effects</span></button>
+    <button class="rail-btn" data-panel="text">T<span>Text</span></button>
+    <button class="rail-btn" data-panel="stickers">☺<span>Stickers</span></button>
+    <button class="rail-btn" data-panel="draw">✎<span>Draw</span></button>
+  </nav>
+
+  <aside class="left-panel">
+    <section class="panel-section" id="panel-home">
+      <h2>Start editing</h2>
+      <label class="upload-card">＋ Upload photo<input id="imageInput" type="file" accept="image/*" hidden></label>
+      <p class="muted">Choose an image from your device to begin.</p>
+      <h3>Quick actions</h3>
+      <button class="wide" id="addTextQuick">Add text</button>
+      <button class="wide" id="addRectQuick">Add rectangle</button>
+      <button class="wide" id="addCircleQuick">Add circle</button>
+      <button class="wide" id="addStickerQuick">Add heart sticker</button>
+    </section>
+
+    <section class="panel-section hidden" id="panel-tools">
+      <h2>Tools</h2>
+      <h3>Transform</h3>
+      <div class="button-grid">
+        <button id="cropSquare">Square crop</button><button id="rotateLeft">Rotate left</button>
+        <button id="rotateRight">Rotate right</button><button id="flipH">Flip horizontal</button>
+        <button id="flipV">Flip vertical</button><button id="fitCanvas">Fit canvas</button>
+      </div>
+      <h3>Adjustments</h3>
+      <label>Brightness <output id="brightnessOut">100%</output><input id="brightness" type="range" min="0" max="200" value="100"></label>
+      <label>Contrast <output id="contrastOut">100%</output><input id="contrast" type="range" min="0" max="200" value="100"></label>
+      <label>Saturation <output id="saturationOut">100%</output><input id="saturation" type="range" min="0" max="200" value="100"></label>
+      <label>Blur <output id="blurOut">0px</output><input id="blur" type="range" min="0" max="10" value="0"></label>
+      <button class="wide" id="resetAdjust">Reset adjustments</button>
+    </section>
+
+    <section class="panel-section hidden" id="panel-effects">
+      <h2>Filters & effects</h2>
+      <div class="filter-grid">
+        <button data-filter="none">Normal</button><button data-filter="grayscale(1)">Mono</button>
+        <button data-filter="sepia(1)">Vintage</button><button data-filter="contrast(1.25) saturate(1.35)">Vivid</button>
+        <button data-filter="saturate(.65)">Fade</button><button data-filter="hue-rotate(35deg) saturate(1.2)">Warm</button>
+        <button data-filter="hue-rotate(190deg) saturate(1.3)">Cool</button><button data-filter="brightness(1.1) contrast(1.15)">Glow</button>
+      </div>
+      <p class="muted">Filters apply to the selected photo layer. Adjustments can be changed in Tools.</p>
+    </section>
+
+    <section class="panel-section hidden" id="panel-text">
+      <h2>Text editor</h2>
+      <textarea id="textValue" rows="3" placeholder="Type your text here"></textarea>
+      <button class="wide primary" id="addTextBtn">＋ Add text to canvas</button>
+      <h3>Font family</h3>
+      <select id="fontFamily">
+        <option>Arial</option><option>Georgia</option><option>Impact</option><option>Verdana</option>
+        <option>Trebuchet MS</option><option>Courier New</option><option>Times New Roman</option>
+        <option>cursive</option><option>serif</option><option>sans-serif</option>
+      </select>
+      <div class="two-col">
+        <label>Size<input id="fontSize" type="number" min="8" max="240" value="54"></label>
+        <label>Weight<select id="fontWeight"><option value="400">Regular</option><option value="700">Bold</option><option value="900">Black</option></select></label>
+      </div>
+      <div class="two-col">
+        <label>Color<input id="textColor" type="color" value="#ffffff"></label>
+        <label>Outline<input id="outlineColor" type="color" value="#111111"></label>
+      </div>
+      <label>Outline width<input id="outlineWidth" type="range" min="0" max="8" value="0"></label>
+      <div class="button-grid"><button id="italicBtn">Italic</button><button id="alignCenterBtn">Center</button></div>
+      <button class="wide" id="applyText">Apply to selected text</button>
+    </section>
+
+    <section class="panel-section hidden" id="panel-stickers">
+      <h2>Stickers & shapes</h2>
+      <div class="sticker-grid">
+        <button data-sticker="❤️">❤️</button><button data-sticker="⭐">⭐</button><button data-sticker="✨">✨</button>
+        <button data-sticker="👑">👑</button><button data-sticker="🔥">🔥</button><button data-sticker="🌸">🌸</button>
+        <button data-sticker="🦋">🦋</button><button data-sticker="💖">💖</button>
+      </div>
+      <button class="wide" id="shapeRect">＋ Rectangle</button>
+      <button class="wide" id="shapeCircle">＋ Circle</button>
+      <button class="wide" id="shapeLine">＋ Line</button>
+      <label>Shape color<input id="shapeColor" type="color" value="#a855f7"></label>
+    </section>
+
+    <section class="panel-section hidden" id="panel-draw">
+      <h2>Draw</h2>
+      <p class="muted">Choose a brush, then draw directly on the canvas.</p>
+      <label>Brush color<input id="brushColor" type="color" value="#ff3b81"></label>
+      <label>Brush size<input id="brushSize" type="range" min="1" max="40" value="8"></label>
+      <button class="wide primary" id="drawModeBtn">Enable drawing</button>
+      <button class="wide" id="clearDrawing">Clear selected drawing</button>
+    </section>
+  </aside>
+
+  <main class="editor">
+    <div class="canvas-toolbar">
+      <span id="canvasStatus">No image loaded</span>
+      <span>Zoom <button id="zoomOut">−</button><b id="zoomValue">100%</b><button id="zoomIn">＋</button></span>
+    </div>
+    <div class="stage-wrap" id="stageWrap">
+      <div class="stage" id="stage">
+        <canvas id="editorCanvas" width="1000" height="700"></canvas>
+        <div class="empty-state" id="emptyState"><div class="empty-icon">＋</div><b>Start with a photo</b><p>Upload an image to begin creating</p><label class="primary upload-button">Upload photo<input id="emptyUpload" type="file" accept="image/*" hidden></label></div>
+      </div>
+    </div>
+    <div class="bottom-hint">Tip: Select an object to move it. Use Delete to remove the selected layer.</div>
+  </main>
+
+  <aside class="layers-panel">
+    <div class="layers-head"><h2>Layers</h2><button id="addLayerText" title="Add text">＋</button></div>
+    <div id="layersList" class="layers-list"><p class="muted">Your layers will appear here.</p></div>
+    <div class="layer-properties">
+      <h3>Selected layer</h3>
+      <label>Opacity <output id="opacityOut">100%</output><input id="opacity" type="range" min="0" max="100" value="100"></label>
+      <label>Rotation <output id="rotationOut">0°</output><input id="rotation" type="range" min="-180" max="180" value="0"></label>
+      <button class="wide danger" id="deleteLayer">Delete selected layer</button>
+      <button class="wide" id="duplicateLayer">Duplicate layer</button>
+      <button class="wide" id="moveUp">Move forward</button>
+      <button class="wide" id="moveDown">Move backward</button>
+    </div>
+  </aside>
+</div>
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
